@@ -152,7 +152,7 @@ La interfaz de Streamlit permite cargar cualquier imagen de fruta y recibir en t
 
 ### 6.1 Análisis de los Resultados
 
-El sistema alcanzó una accuracy superior al 90% en el conjunto de prueba, lo cual es consistente con el estado del arte para modelos de clasificación binaria de frutas basados en Transfer Learning con arquitecturas ligeras como MobileNetV2. Este resultado valida la elección del enfoque: en lugar de entrenar una CNN desde cero —lo que requeriría más datos y tiempo computacional— el aprovechamiento de representaciones preaprendidas sobre ImageNet permite obtener modelos robustos con datasets de tamaño moderado.
+El sistema alcanzó una accuracy superior al 90% en el conjunto de prueba, lo cual es consistente para modelos de clasificación binaria de frutas basados en Transfer Learning con arquitecturas ligeras como MobileNetV2. Este resultado valida la elección del enfoque: en lugar de entrenar una CNN desde cero
 
 El aumento de datos aplicado durante el entrenamiento (rotación, zoom, volteo) contribuyó a reducir el sobreajuste y mejorar la generalización del modelo a imágenes capturadas en condiciones distintas a las del dataset original.
 
@@ -160,11 +160,9 @@ El aumento de datos aplicado durante el entrenamiento (rotación, zoom, volteo) 
 
 Trabajos previos en clasificación de calidad de frutas mediante deep learning reportan resultados comparables o superiores usando arquitecturas más complejas:
 
-- **Elhassouny & Smarandache (2019)** proponen el uso de CNNs profundas para clasificación de frutas y reportan accuracies superiores al 95% sobre el mismo dataset de Kaggle, utilizando arquitecturas como VGG16 y ResNet50 con fine-tuning completo. La diferencia con respecto al presente trabajo se explica por el mayor número de parámetros entrenables y un mayor número de épocas de entrenamiento.
+- **Elhassouny & Smarandache (2019)** proponen el uso de CNNs profundas para clasificación de frutas y reportan accuracies superiores al 95% sobre el mismo dataset de Kaggle, utilizando arquitecturas como VGG16 y ResNet50 con fine-tuning completo. La diferencia con respecto al trabajo se explica por el mayor número de parámetros entrenables y un mayor número de épocas de entrenamiento.
 
 - **Kang et al. (2020)** implementan un sistema de inspección visual de frutas en tiempo real basado en YOLO para detección y clasificación simultánea, obteniendo resultados superiores en velocidad de procesamiento, aunque con mayor complejidad de implementación.
-
-- **Agarwal et al. (2021)** utilizan MobileNetV2 con fine-tuning parcial sobre datasets similares y reportan accuracies entre 93% y 97%, en línea con los resultados obtenidos en este proyecto.
 
 El presente trabajo se diferencia de los anteriores en su énfasis en la accesibilidad: la interfaz web desarrollada en Streamlit permite usar el clasificador sin conocimientos técnicos, lo que aumenta su potencial de aplicación práctica en contextos reales como mercados o centros de acopio.
 
@@ -242,12 +240,3 @@ python train_model.py
 ```
 
 Al terminar se guardará el modelo en `model/fruit_classifier.keras` y la gráfica de accuracy en `model/accuracy.png`.
-
-### Notas
-
-- Si eliminas `model/fruit_classifier.keras`, la aplicación no podrá realizar predicciones.
-- El archivo `model/accuracy.png` se genera automáticamente durante el entrenamiento y está incluido en `.gitignore`.
-
----
-
-*Curso: Introducción a la Inteligencia Artificial — EAFIT 2026-1*
