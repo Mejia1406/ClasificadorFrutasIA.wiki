@@ -12,7 +12,8 @@
 4. [Desarrollo](#4-desarrollo)
 5. [Resultados](#5-resultados)
 6. [Discusión](#6-discusión)
-7. [Instrucciones de Instalación y Ejecución](#7-instrucciones-de-instalación-y-ejecución)
+7. [Conclusiones](#7-Conclusiones)
+8. [Instrucciones de Instalación y Ejecución](#8-instrucciones-de-instalación-y-ejecución)
 
 ---
 
@@ -173,8 +174,15 @@ El presente trabajo se diferencia de los anteriores en su énfasis en la accesib
 - Como trabajo futuro se plantea extender el sistema a clasificación multiclase (por tipo de fruta y estado), incorporar detección de objetos para procesar imágenes con múltiples frutas simultáneamente, y explorar técnicas de fine-tuning completo para mejorar la accuracy.
 
 ---
+## 7. Conclusiones
 
-## 7. Instrucciones de Instalación y Ejecución
+### Limitaciones:
+
+La mayor debilidad está en el dataset. El modelo es tan bueno como las imágenes con las que se entrenó. Si el dataset es pequeño, tiene poca variedad de frutas, o las fotos de entrenamiento son muy distintas a las fotos reales que los usuarios van a subir, el modelo fallará con frecuencia sin importar qué tan buena sea la arquitectura, además, solo clasifica dos categorías fijas. No distingue entre tipos de fruta, no detecta qué parte está dañada, ni da un nivel de madurez gradual. Es decir una manzana y un mango reciben el mismo tratamiento.
+
+
+ 
+## 8. Instrucciones de Instalación y Ejecución
 
 ### Requisitos
 
